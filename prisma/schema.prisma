@@ -1,0 +1,100 @@
+// SHOGO:CUSTOM-START prisma-header
+// Managed by Shogo. Do not add a datasource `url` or change the generator `provider` — the database URL is configured in prisma.config.ts (Prisma 7+).
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+// SHOGO:CUSTOM-END
+
+model User {
+  id         String   @id @default(cuid())
+  email      String   @unique
+  name       String?
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  sessions    Session[]
+  activities  Activity[]
+  screenshots Screenshot[]
+  insights    Insight[]
+
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  startedAt DateTime @default(now()) @map("started_at")
+  endedAt   DateTime? @map("ended_at")
+  title     String?
+  summary   String?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activities Activity[]
+  screenshots Screenshot[]
+
+  @@map("sessions")
+}
+
+model Activity {
+  id        String   @id @default(cuid())
+  sessionId String   @map("session_id")
+  userId    String   @map("user_id")
+  url       String
+  title     String?
+  domain    String?
+  category  String?   // "work", "social", "entertainment", "research", "shopping"
+  duration  Int?      // seconds spent on page
+  scrollDepth Float?  // 0-1 (percentage scrolled)
+  clicks    Int       @default(0)
+  keystrokes Int      @default(0)
+  isActive  Boolean   @default(true) @map("is_active")
+  metadata  String?   // JSON string for extra data
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+
+  session   Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  screenshots Screenshot[]
+
+  @@map("activities")
+}
+
+model Screenshot {
+  id          String   @id @default(cuid())
+  activityId  String?  @map("activity_id")
+  sessionId   String   @map("session_id")
+  userId      String   @map("user_id")
+  imageUrl    String?  @map("image_url")
+  thumbnailUrl String? @map("thumbnail_url")
+  ocrText     String?  @map("ocr_text")    // Extracted text from screenshot
+  description String?  // AI-generated description
+  tags        String?  // JSON array of tags
+  width       Int?
+  height      Int?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  activity    Activity? @relation(fields: [activityId], references: [id], onDelete: SetNull)
+  session     Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("screenshots")
+}
+
+model Insight {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  type      String   // "daily_summary", "weekly_report", "productivity", "distraction"
+  title     String
+  content   String   // Markdown or JSON
+  metadata  String?  // JSON for extra data
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("insights")
+}

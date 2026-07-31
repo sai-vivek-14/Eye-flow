@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EyeFlow Dashboard</title>
+  <link rel="stylesheet" href="styles/sidepanel.css">
+</head>
+<body>
+  <div class="sidepanel">
+    <header class="header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        <h1>EyeFlow</h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="settingsBtn" title="Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="timeline">Timeline</button>
+      <button class="tab" data-tab="screenshots">Screenshots</button>
+      <button class="tab" data-tab="insights">Insights</button>
+    </nav>
+
+    <main class="content">
+      <!-- Overview Tab -->
+      <section class="tab-content active" id="overview">
+        <div class="stats-overview">
+          <div class="stat-card large">
+            <div class="stat-header">
+              <span class="stat-title">Today's Activity</span>
+              <span class="stat-badge" id="activityTrend">+12%</span>
+            </div>
+            <div class="stat-value" id="todayActivities">0</div>
+            <div class="stat-subtitle">activities tracked</div>
+          </div>
+
+          <div class="stat-row">
+            <div class="stat-card">
+              <div class="stat-value" id="todayScreenshots">0</div>
+              <div class="stat-label">Screenshots</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="todayTime">0m</div>
+              <div class="stat-label">Active Time</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Activity Distribution</h3>
+          <div class="chart" id="categoryChart">
+            <div class="chart-placeholder">
+              <div class="donut-chart">
+                <div class="donut-segment work"></div>
+                <div class="donut-segment social"></div>
+                <div class="donut-segment entertainment"></div>
+                <div class="donut-segment other"></div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item"><span class="dot work"></span> Work</div>
+                <div class="legend-item"><span class="dot social"></span> Social</div>
+                <div class="legend-item"><span class="dot entertainment"></span> Entertainment</div>
+                <div class="legend-item"><span class="dot other"></span> Other</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Top Domains</h3>
+          <div class="domain-list" id="topDomains">
+            <div class="domain-item">
+              <span class="domain-name">Loading...</span>
+              <div class="domain-bar">
+                <div class="domain-fill" style="width: 0%"></div>
+              </div>
+              <span class="domain-time">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline Tab -->
+      <section class="tab-content" id="timeline">
+        <div class="timeline-controls">
+          <input type="date" id="timelineDate" class="date-input">
+          <button class="btn btn-sm" id="refreshTimeline">Refresh</button>
+        </div>
+        <div class="timeline" id="activityTimeline">
+          <div class="timeline-empty">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <p>No activities recorded yet</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots Tab -->
+      <section class="tab-content" id="screenshots">
+        <div class="screenshot-grid" id="screenshotGrid">
+          <div class="screenshot-empty">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <p>No screenshots captured yet</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Insights Tab -->
+      <section class="tab-content" id="insights">
+        <div class="insights-list" id="insightsList">
+          <div class="insight-card">
+            <div class="insight-header">
+              <span class="insight-type productivity">Productivity</span>
+              <span class="insight-time">Today</span>
+            </div>
+            <h4 class="insight-title">Daily Summary</h4>
+            <p class="insight-content">Start browsing to receive AI-powered insights about your activity patterns.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="tracking-status">
+        <span class="pulse"></span>
+        <span id="footerStatus">Tracking Active</span>
+      </div>
+      <button class="btn btn-icon" id="captureBtn" title="Capture Screenshot">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+          <circle cx="12" cy="13" r="4"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
